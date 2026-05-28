@@ -14,4 +14,28 @@ def bolha(vetor):
 
     return lista
 
+
+def ordenar_com_particao_e_bolha(vetor):
+    if len(vetor) == 0:
+        return []
+
+    pivo = vetor[0]
+
+    menores = []
+    iguais = []
+    maiores = []
+
+    for valor in vetor:
+        if valor < pivo:
+            menores.append(valor)
+        elif valor > pivo:
+            maiores.append(valor)
+        else:
+            iguais.append(valor)
+
+    menores = bolha(menores)
+    maiores = bolha(maiores)
+
+    return menores + iguais + maiores
+
 print(bolha([9, 42, 21, 14, 25, 3, 19, 33, 45, 6]))
